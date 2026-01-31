@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate and reduce your daily carbon footprint with AI-powered insights">
+    <title>🌍 Carbon Footprint Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>🌍 Carbon Footprint Calculator</h1>
+                    <p class="subtitle">Calculate your impact. Get AI insights. Make a difference.</p>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+
+    <main class="container">
+        <!-- Input Form -->
+        <section class="section">
+            <h2 class="section-title">📊 Calculate Your Footprint</h2>
+            
+            <div class="input-grid">
+                <!-- Travel Input -->
+                <div class="input-card glass-card">
+                    <h3>🚗 Travel</h3>
+                    <div class="form-group">
+                        <label for="travelType">Transport Type</label>
+                        <select id="travelType" class="input-field">
+                            <option value="bike">🚲 Bike (0 kg/km)</option>
+                            <option value="car">🚗 Car (0.192 kg/km)</option>
+                            <option value="bus">🚌 Bus (0.089 kg/km)</option>
+                            <option value="train">🚊 Train (0.041 kg/km)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelDistance">Distance (km)</label>
+                        <input type="number" id="travelDistance" class="input-field" placeholder="e.g., 10" min="0" value="0">
+                    </div>
+                </div>
+
+                <!-- Food Input -->
+                <div class="input-card glass-card">
+                    <h3>🍽️ Food</h3>
+                    <div class="form-group">
+                        <label for="foodType">Diet Type</label>
+                        <select id="foodType" class="input-field">
+                            <option value="vegan">🥗 Vegan (1.5 kg/day)</option>
+                            <option value="vegetarian">🥬 Vegetarian (3.8 kg/day)</option>
+                            <option value="nonveg">🍖 Non-Veg (7.2 kg/day)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="meals">Meals per day</label>
+                        <input type="number" id="meals" class="input-field" placeholder="e.g., 3" min="1" max="10" value="3">
+                    </div>
+                </div>
+
+                <!-- Electricity Input -->
+                <div class="input-card glass-card">
+                    <h3>⚡ Electricity</h3>
+                    <div class="form-group">
+                        <label for="acHours">AC Usage (hours/day)</label>
+                        <input type="number" id="acHours" class="input-field" placeholder="e.g., 2" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="fanHours">Fan Usage (hours/day)</label>
+                        <input type="number" id="fanHours" class="input-field" placeholder="e.g., 4" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="laptopHours">Laptop Usage (hours/day)</label>
+                        <input type="number" id="laptopHours" class="input-field" placeholder="e.g., 6" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <button id="calculateBtn" class="btn-primary btn-large">Calculate My Footprint 🌱</button>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="dashboard" class="section hidden">
+            <h2 class="section-title">📈 Your Carbon Dashboard</h2>
+
+            <!-- Daily Insight -->
+
+
+            <!-- Total Footprint -->
+            <div class="dashboard-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-label">Total Daily Footprint</div>
+                    <div id="totalFootprint" class="stat-value">0 kg</div>
+                    <div id="ecoStatus" class="eco-status">🌱 Low Impact</div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-label">vs Average Person</div>
+                    <div id="comparison" class="stat-value">-</div>
+                    <div class="stat-subtext">Average: ~12 kg CO₂/day</div>
+                </div>
+            </div>
+
+            <!-- Breakdown Chart -->
+            <div class="chart-container glass-card">
+                <h3>Breakdown by Category</h3>
+                <canvas id="emissionsChart"></canvas>
+            </div>
+
+            <!-- Breakdown Details -->
+            <div class="breakdown-grid">
+                <div class="breakdown-card glass-card">
+                    <div class="breakdown-icon">🚗</div>
+                    <div class="breakdown-label">Travel</div>
+                    <div id="travelEmissions" class="breakdown-value">0 kg</div>
+                </div>
+                <div class="breakdown-card glass-card">
+                    <div class="breakdown-icon">🍽️</div>
+                    <div class="breakdown-label">Food</div>
+                    <div id="foodEmissions" class="breakdown-value">0 kg</div>
+                </div>
+                <div class="breakdown-card glass-card">
+                    <div class="breakdown-icon">⚡</div>
+                    <div class="breakdown-label">Electricity</div>
+                    <div id="electricityEmissions" class="breakdown-value">0 kg</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gamification -->
+        <section id="gamification" class="section hidden">
+            <h2 class="section-title">🎮 Your Eco Journey</h2>
+            
+            <div class="gamification-grid">
+                <div class="game-card glass-card">
+                    <h3>🏆 Eco Points</h3>
+                    <div id="ecoPoints" class="game-value">0</div>
+                    <div id="dailyMotivation" class="motivation-text">Start your journey today! 💚</div>
+                </div>
+
+                <div class="game-card glass-card">
+                    <h3>🎖️ Current Badge</h3>
+                    <div id="currentBadge" class="badge-display">
+                        <div class="badge-icon">🌱</div>
+                        <div class="badge-name">Green Starter</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Share Section -->
+        <section id="shareSection" class="section hidden">
+            <button id="shareBtn" class="btn-secondary btn-large">📤 Share My Footprint</button>
+        </section>
+    </main>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <h2>📤 Share Your Impact</h2>
+            <div id="shareText" class="share-text"></div>
+            <button id="copyShareText" class="btn-primary">Copy to Clipboard</button>
+            <button id="closeShareModal" class="btn-secondary">Close</button>
+            <div id="copyFeedback" class="copy-feedback hidden">✓ Copied!</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with 💚 for a greener planet</p>
+    </footer>
+
+    <!-- JavaScript - Combined for direct file:// access -->
+    <script src="app.js"></script>
+</body>
+</html>
